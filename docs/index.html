@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AnimUV+ user guide</title>
+  <meta name="description" content="How to animate props and buildings with AnimUV+: animation modes, sprite sheets, UV mapping and vertex painting.">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="grid">
+    <h1>AnimUV<span>+</span> user guide</h1>
+    <p>Animate props and buildings from a sprite sheet: modes, textures and model prep.</p>
+  </div>
+</header>
+
+<div class="grid page">
+
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ol>
+      <li><a href="#opening-the-panel">Opening the panel</a></li>
+      <li>
+        <a href="#animation-modes">Animation modes</a>
+        <ol>
+          <li><a href="#single-animation">Single animation</a></li>
+          <li><a href="#multi-animation">Multi-animation</a></li>
+          <li><a href="#scrolling-animation">Scrolling animation</a></li>
+          <li><a href="#shader-mode">Shader mode</a></li>
+        </ol>
+      </li>
+      <li>
+        <a href="#creating-spritesheets">Creating spritesheets</a>
+        <ol>
+          <li><a href="#what-is-a-spritesheet">What is a spritesheet?</a></li>
+          <li><a href="#preparing-the-animation-source">Preparing the source</a></li>
+          <li><a href="#setting-up-the-sprite-sheet">Setting up the sheet</a></li>
+          <li><a href="#animated-normal-maps">Animated normal maps</a></li>
+        </ol>
+      </li>
+      <li>
+        <a href="#preparing-the-model">Preparing the model</a>
+        <ol>
+          <li><a href="#uvmapping-requirements">UV mapping</a></li>
+          <li><a href="#vertex-painting">Vertex painting</a></li>
+        </ol>
+      </li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <section>
+      <h2 id="opening-the-panel">Opening the AnimUV+ panel</h2>
+      <p>To open the panel, the user selects a prop or building in the Asset Editor and clicks the <strong class="ui">AnimUV+</strong> toolbar button. Users can reposition the panel by dragging its title bar.</p>
+
+      <img src="assets/img/animuv_toolbar_button.png" width="488" height="284" alt="AnimUV+ toolbar button" style="--pad: 4px">
+
+      <p>The panel identifies which kind of asset the user has selected and displays the relevant tools dynamically. Submeshes can be selected for animation as well using the <strong class="ui">Building Mesh Selector</strong> which is only available when a <strong class="ui">Building</strong> type asset has been selected. Mesh 0 is normally the base mesh in the array, and submeshes start at mesh ID 1.</p>
+
+      <img src="assets/img/animuv_full.png" width="400" height="537" alt="AnimUV+ editor panel" style="--pad: 7px">
+    </section>
+
+    <section>
+      <h2 id="animation-modes">Animation modes</h2>
+
+      <h3 id="single-animation">Single animation</h3>
+      <p><strong class="ui">Single</strong> plays one sequence on the selected mesh. The user sets <strong class="ui">Columns</strong> and <strong class="ui">Rows</strong> to match the sprite sheet grid. <strong class="ui">Total frames</strong> tells the animation where to stop before looping. <strong class="ui">Cycles/min</strong> sets how many times the sequence repeats each minute.</p>
+      <p>For a two-second clip at 30 frames per second (FPS), the user arranges the 60 frames on an 8 × 8 sheet. The settings are <strong class="ui">8</strong> for <strong class="ui">Columns</strong>, <strong class="ui">8</strong> for <strong class="ui">Rows</strong>, <strong class="ui">60</strong> for <strong class="ui">Total frames</strong>, and <strong class="ui">30</strong> for <strong class="ui">Cycles/min</strong>. Once the user clicks <strong class="ui">Apply Shader Properties</strong>, the animation loops once every two seconds and skips the last four cells. Those cells can remain empty or hold static artwork.</p>
+
+      <h3 id="multi-animation">Multi-animation</h3>
+      <img src="assets/img/animuv_multimenu.png" width="400" height="74" alt="AnimUV+ Multi mode and frame range controls" style="--pad: 6px">
+      <p><strong class="ui">Multi</strong> allows different parts of one mesh to play separate loops. One sprite sheet can hold up to four animation ranges. <strong class="ui">Columns</strong>, <strong class="ui">Rows</strong>, <strong class="ui">Total frames</strong>, and <strong class="ui">Cycles/min</strong> work the same way as in <strong class="ui">Single</strong>.</p>
+      <p>Under <strong class="ui">Select Animation Range</strong>, the user selects a button from <strong class="ui">1</strong> through <strong class="ui">4</strong> and enters its <strong class="ui">Start</strong> and <strong class="ui">End</strong> frames. Frame numbering begins at zero and includes both endpoints. On a 16-frame sheet, the ranges <strong>0–7</strong> and <strong>8–15</strong> each play an eight-frame loop. All ranges share the same <strong class="ui">Cycles/min</strong>. <a href="#vertex-painting">Vertex painting</a> describes how users assign each loop to part of the mesh.</p>
+
+      <h3 id="scrolling-animation">Scrolling animation</h3>
+      <img src="assets/img/animuv_scrollmenu.png" width="400" height="213" alt="AnimUV+ Scroll mode and region controls" style="--pad: 3px">
+      <p><strong class="ui">Scrolling Animation</strong> mode is for simple single frame, single direction scrolling animations and is a legacy mode included from Cities Skylines 1 that allows for large per-frame resolution up to 4k. The user selects <strong class="ui">X</strong> or <strong class="ui">Y</strong> for the axis and <strong class="ui">Normal</strong> or <strong class="ui">Reverse</strong> for the direction. <strong class="ui">Cycles/min</strong> sets the scroll speed. Setting both <strong class="ui">Width</strong> and <strong class="ui">Height</strong> to <strong class="ui">0</strong> scrolls the full texture. For a smaller region, the user enters both dimensions in pixels. The region starts at the texture’s top-left corner and must fit within the texture. The user clicks <strong class="ui">Apply Shader Properties</strong> to apply the scroll settings.</p>
+
+      <h3 id="shader-mode">Shader mode</h3>
+      <p>The <strong class="ui">Shader Mode</strong> setting is available in all three animation modes. There are two different variants available that control alpha transparency rendering methods.</p>
+      <ul>
+        <li><strong>Default</strong> works for solid surfaces and sharp cutout edges, such as lettering on a sign. Each pixel is either visible or transparent. Clean and most friendly for performance.</li>
+        <li><strong>Transparent</strong> supports partially see-through effects, such as glass or a fading hologram or light effect. Overlapping transparent surfaces can appear in the wrong order, so users should check the result from several angles.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 id="creating-spritesheets">Creating spritesheets for AnimUV+ textures</h2>
+
+      <h3 id="what-is-a-spritesheet">What is a Spritesheet?</h3>
+      <p>A sprite sheet stores an image sequence in a grid, with one frame per cell. It uses traditional 2D animation to create animated textures or moving pictures. In regards to AnimUV+, a spritesheet can have both active animated frames, and clamped, static frames as demonstrated in this example sprite sheet below:</p>
+      <img src="assets/img/example_sprite_sheet.png" width="512" height="512" alt="Example animation sprite sheet">
+
+      <h3 id="preparing-the-animation-source">Preparing the animation source</h3>
+      <p>Users can start with a video clip or an image sequence from animation or simulation software such as Houdini. For video, the user first exports the clip as a sequence of images. AnimUV+ uses the finished sprite sheet as its input.</p>
+      <p>The required frame count equals the desired FPS multiplied by the clip length in seconds. A two-second loop at 30 FPS needs 60 frames. If space is limited, a lower frame rate allows a longer loop to fit into the same number of cells.</p>
+
+      <h3 id="setting-up-the-sprite-sheet">Setting up the sprite sheet</h3>
+      <p>In an image editor, the user arranges the frames from left to right across each row, starting at the top left. Uniform cell dimensions keep the artwork aligned during playback.</p>
+      <p>For example, a 2048 × 2048 texture divided into 8 columns and 8 rows holds 64 frames at 256 × 256 pixels each. The first 60 cells hold the frames in playback order. At a fixed sheet size, adding more cells leaves fewer pixels per frame. This is most noticeable on large surfaces.</p>
+
+      <h3 id="animated-normal-maps">Animated Normal Maps</h3>
+      <p>An animated normal map uses the same grid and frame order as the color sheet. Users can use a normal sequence exported from simulation software. For video footage, another option is to generate a normal map from a grayscale height sheet with a tool such as NormalMap Online. Previewing the result on the mesh helps users identify highlights that appear as raised details.</p>
+    </section>
+
+    <section>
+      <h2 id="preparing-the-model">Preparing the model</h2>
+
+      <h3 id="uvmapping-requirements">UVMapping Requirements</h3>
+      <p>For <strong class="ui">Single</strong> and <strong class="ui">Multi</strong>, the user maps animated faces across the full 0–1 UV square in the 3D editor. This is the area that covers the entire texture. Static faces use the portion of the texture containing their artwork.</p>
+
+      <h3 id="vertex-painting">Vertex Painting</h3>
+      <p>The user paints the mesh before export and selects export settings that preserve its vertex colors.</p>
+      <p><strong>Single animation.</strong> The user paints animated faces <strong>black</strong> and static faces <strong>white</strong>.</p>
+      <p><strong>Multi-animation.</strong> The table lists the paint values for animated faces. The range numbers match the buttons in the <strong class="ui">Multi</strong> tab. Color values are on a scale from 0 to 1.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Panel range</th><th scope="col">Red</th><th scope="col">Green</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td>0</td><td>0.00</td></tr>
+            <tr><td><strong>2</strong></td><td>0</td><td>0.33</td></tr>
+            <tr><td><strong>3</strong></td><td>0</td><td>0.66</td></tr>
+            <tr><td><strong>4</strong></td><td>0</td><td>1.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>For example, a prop mesh with two screens can use a single sheet. Paint the first screen with green at <strong>0.00</strong> and the second at <strong>0.33</strong>, then assign their frame ranges to <strong>1</strong> and <strong>2</strong> in the panel. Paint the surrounding area white to keep it static.</p>
+      <h2 id="example_assets">Example Assets</h2>
+      <p>There are two included example assets to help visualize what a finished set of files should look like. One is a prop (an animated wave) and the other is a building / submesh test with an animated jellyfish that includes animated transparency and emissives.</p>
+    </section>
+
+  </main>
+</div>
+
+
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
