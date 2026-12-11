@@ -83,7 +83,3 @@ The user paints the mesh before export and selects export settings that preserve
 | **4** | 0 | 1.00 |
 
 For example, a prop mesh with two screens can use a single sheet. Paint the first screen with green at **0.00** and the second at **0.33**, then assign their frame ranges to **1** and **2** in the panel. Paint the surrounding area white to keep it static.
-
-## Example Assets
-
-There are two included example assets to help visualize what a finished set of files should look like. One is a prop (an animated wave) and the other is a building / submesh test with an animated jellyfish that includes animated transparency and emissives.
