@@ -1,0 +1,518 @@
+@use "sass:color";
+
+$accent: #b68401;
+$cream: #f4f0df;
+$control-border: 1rem solid rgba(255, 255, 255, 0.12);
+
+.toolbarButton,
+.closeButton,
+.animationTab,
+.shaderOption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toolbarButton {
+  pointer-events: auto;
+}
+
+.toolbarIcon {
+  display: block;
+  width: 48rem;
+  height: 48rem;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+$panel-layer: 10000;
+
+// The native editor popup is portaled outside the fixed panel.
+.dropdownPopup {
+  z-index: $panel-layer + 1;
+}
+
+.panel {
+  position: fixed;
+  right: 24rem;
+  bottom: 8rem;
+  z-index: $panel-layer;
+  width: 448rem;
+  box-sizing: border-box;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24rem;
+  border-radius: 8rem;
+  background: rgba(color.mix(white, #121712, 6%), 0.9);
+  border: 1rem solid rgba(255, 255, 255, 0.16);
+  color: $cream;
+  font-size: 14rem;
+  line-height: 1.35;
+  pointer-events: auto;
+}
+
+.dragReady {
+  right: auto;
+  bottom: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rem;
+  margin-bottom: 24rem;
+  cursor: move;
+  user-select: none;
+}
+
+.headerActions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: center;
+  gap: 12rem;
+}
+
+.title {
+  font-size: 28rem;
+  font-weight: 700;
+}
+
+.versionBadge {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 2rem 8rem;
+  color: rgba($cream, 0.72);
+  font-size: 13rem;
+}
+
+.closeButton {
+  width: 32rem;
+  height: 32rem;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 4rem;
+  background-color: transparent;
+  pointer-events: auto;
+}
+
+.closeButton:hover {
+  background-color: rgba($accent, 0.18);
+}
+
+.closeIcon {
+  width: 18rem;
+  height: 18rem;
+  display: block;
+  opacity: 0.82;
+  pointer-events: none;
+  filter: invert(93%) sepia(13%) saturate(312%) hue-rotate(358deg) brightness(102%) contrast(90%);
+}
+
+.form,
+.targetPicker,
+.scrollControls,
+.controlGroup,
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.form {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.form > * {
+  flex-shrink: 0;
+}
+
+.assetTarget {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24rem;
+}
+
+.sectionLabel {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 4rem;
+  color: rgba($cream, 0.7);
+  font-size: 17rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.assetTypeName {
+  font-weight: 700;
+}
+
+.assetTypeNameProp {
+  color: $accent;
+}
+
+.assetTypeNameBuilding {
+  color: #9cc7ff;
+}
+
+.animationTabs {
+  display: flex;
+  border-bottom: 1rem solid rgba($cream, 0.16);
+}
+
+.animationTab {
+  flex-direction: row;
+  gap: 6rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 48rem;
+  padding: 0 8rem;
+  border: 0;
+  border-bottom: 2rem solid transparent;
+  background: transparent;
+  color: rgba($cream, 0.66);
+  font-size: 14rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.animationTabIcon {
+  flex: 0 0 auto;
+  width: 18rem;
+  height: 18rem;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.animationTab:hover:enabled,
+.animationTab:focus {
+  color: $cream;
+}
+
+.animationTabActive {
+  border-bottom-color: $accent;
+  color: $cream;
+}
+
+.settingsPanel {
+  padding-top: 24rem;
+}
+
+.targetPicker {
+  gap: 8rem;
+  margin-bottom: 24rem;
+  color: rgba($cream, 0.74);
+  font-size: 13rem;
+  font-weight: 700;
+}
+
+.panel .dropdownButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8rem;
+  width: 100%;
+  min-height: 32rem;
+  padding: 4rem 8rem;
+  border: $control-border;
+  border-radius: 4rem;
+  background: rgba(0, 0, 0, 0.3);
+  color: rgba($cream, 0.9);
+  font-size: 12rem;
+  text-align: left;
+  box-sizing: border-box;
+  --iconColor: #{$accent};
+}
+
+.panel .dropdownButton:global(.focused),
+.panel .dropdownButton:hover:enabled {
+  border-color: $accent;
+}
+
+.dropdownPopup .dropdownMenu,
+.dropdownPopup .dropdownMenu:global(.focused) {
+  border: 1rem solid rgba($accent, 0.32);
+  border-radius: 4rem;
+  background: rgba(12, 16, 12, 0.98);
+}
+
+.dropdownPopup .dropdownOption {
+  min-height: 32rem;
+  padding: 4rem 8rem;
+  border: 0;
+  border-bottom: 1rem solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+  color: rgba($cream, 0.82);
+  font-size: 12rem;
+  text-align: left;
+}
+
+.dropdownPopup .dropdownOption:last-child {
+  border-bottom: 0;
+}
+
+.dropdownPopup .dropdownOption:global(.selected),
+.dropdownPopup .dropdownOption:global(.focused),
+.dropdownPopup .dropdownOption:hover:enabled {
+  color: #ffffff;
+}
+
+.dropdownPopup .dropdownOption:hover:enabled {
+  background: rgba($accent, 0.12);
+}
+
+.dropdownPopup .dropdownOption:global(.focused),
+.dropdownPopup .dropdownOption:global(.selected) {
+  background: rgba($accent, 0.18);
+}
+
+.choiceRow {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8rem;
+}
+
+.choiceRow > .groupLabel,
+.choiceRow > .shaderToggle {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.choiceRow .shaderOption {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 4rem;
+  white-space: nowrap;
+}
+
+.shaderModeGroup + .settingsRows {
+  margin-top: 24rem;
+}
+
+.shaderModeGroup + .scrollControls {
+  margin-top: 8rem;
+}
+
+.groupLabel {
+  color: rgba($cream, 0.72);
+  font-size: 15rem;
+  font-weight: 700;
+}
+
+.shaderToggle {
+  display: flex;
+  flex-direction: row;
+  border-radius: 5rem;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.shaderOption {
+  min-width: 128rem;
+  height: 40rem;
+  padding: 0 16rem;
+  border: 0;
+  background: transparent;
+  color: rgba($cream, 0.66);
+  font-size: 14rem;
+}
+
+.shaderOption:last-child {
+  border-right: 0;
+}
+
+.shaderOptionActive {
+  background: rgba($accent, 0.12);
+  color: $accent;
+}
+
+.settingsRows {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin: 0 -4rem -8rem -4rem;
+}
+.frameRanges {
+  display: flex;
+  flex-direction: column;
+  gap: 12rem;
+  margin-top: 16rem;
+}
+
+.frameRangeControls,
+.frameRangeSelectors,
+.frameRangeInputs,
+.frameOverview {
+  display: flex;
+  flex-direction: row;
+}
+
+.frameRangeControls {
+  align-items: flex-end;
+  gap: 8rem;
+}
+
+.frameRangeControls .frameRangeChoice,
+.frameRangeInputs {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.frameRangeSelectors .frameRangeSelector {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 32rem;
+  padding: 0;
+}
+
+.frameRangeInputs {
+  gap: 8rem;
+}
+
+.frameRangeControls .frameRangeChoice,
+.frameRangeInputs .field {
+  flex: 1 1 0;
+  padding: 0;
+}
+
+.frameOverview {
+  align-items: center;
+  gap: 8rem;
+  color: rgba($cream, 0.74);
+  font-size: 12rem;
+}
+
+.frameBar {
+  display: flex;
+  flex-direction: row;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 8rem;
+  overflow: hidden;
+  border-radius: 3rem;
+  background: rgba($cream, 0.12);
+}
+
+.frameBar > span {
+  flex-basis: 0;
+  min-width: 0;
+  height: 8rem;
+}
+
+.scrollControls {
+  gap: 20rem;
+  width: 100%;
+}
+
+.controlGroup {
+  gap: 8rem;
+}
+
+.regionError {
+  color: #ffb5a7;
+  font-size: 12rem;
+}
+
+.field {
+  flex: 0 0 50%;
+  width: 50%;
+  gap: 4rem;
+  min-width: 0;
+  padding: 0 4rem 8rem 4rem;
+  color: rgba($cream, 0.74);
+  font-size: 11rem;
+  box-sizing: border-box;
+}
+
+.inputFrame {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 32rem;
+  box-sizing: border-box;
+  border-radius: 4rem;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.inputBorder {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 1rem solid #484940;
+  border-radius: 4rem;
+}
+
+.inputFrameFocused .inputBorder {
+  border-color: $accent;
+}
+
+.inputFrameFocused {
+  background: rgba($accent, 0.18);
+}
+
+.panel .inputFrame .input,
+.panel .inputFrame input {
+  appearance: none;
+  border: 0 !important;
+  border-image: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
+  color: #ffffff;
+  font-size: 13rem;
+}
+
+.panel .inputFrame input {
+  padding: 4rem 8rem;
+}
+
+.status {
+  min-height: 24rem;
+  margin-top: 16rem;
+  color: rgba($cream, 0.82);
+  overflow-wrap: anywhere;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48rem;
+  margin-top: 24rem;
+  border: 0;
+  border-radius: 5rem;
+  background: $accent;
+  color: #171717;
+  font-size: 14rem;
+  font-weight: 700;
+}
+
+.button:hover:enabled {
+  background: color.mix(white, $accent, 10%);
+}
+
+.panel button:disabled,
+.panel .dropdownButton:disabled {
+  border: $control-border;
+  box-sizing: border-box;
+}
+
+.button:disabled {
+  background: rgba($accent, 0.45);
+  color: #171717;
+}

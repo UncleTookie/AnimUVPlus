@@ -1,0 +1,34 @@
+﻿<Project>
+    <Target Name="BuildModJSON" BeforeTargets="BeforeCompile;CoreCompile" Inputs="$(MSBuildAllProjects)" Outputs="$(IntermediateOutputPath)GeneratedFile.cs">
+        <PropertyGroup>
+            <ModJsonFile>$(ProjectDir)UI\mod.json</ModJsonFile>
+        </PropertyGroup>
+
+        <Error Condition="!$([System.IO.File]::Exists($(ModJsonFile)))" Code="MJ0001"
+            Text="Error building 'mod.json' file -- file not found '$(ModJsonFile)'." />
+
+        <ReadLinesFromFile File="$(ModJsonFile)">
+            <Output TaskParameter="Lines" PropertyName="ModJsonFileLines"/>
+        </ReadLinesFromFile>
+
+        <PropertyGroup>
+            <AuthorLine>$([System.String]::Copy($(ModJsonFileLines)).Split(';')[2])</AuthorLine>
+
+            <GeneratedText>
+                <![CDATA[
+{
+    "id": "$(AssemblyName)",
+    $(AuthorLine)
+    "version": "$(Version)",
+    "dependencies": []
+}
+				]]>
+            </GeneratedText>
+        </PropertyGroup>
+        
+        <ItemGroup>
+            <FileWrites Include="$(ModJsonFile)" />
+        </ItemGroup>
+        <WriteLinesToFile Lines="$(GeneratedText)" File="$(ModJsonFile)" WriteOnlyWhenDifferent="true" Overwrite="true" />
+    </Target>
+</Project>
